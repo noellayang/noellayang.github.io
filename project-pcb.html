@@ -1,157 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Adaptive Power Management Testbed and PCB, a custom ESP32-C3 board Noella Yang designed to test spacecraft-style power budgeting on real hardware." />
-  <title>Adaptive Power Management Testbed &amp; PCB — Noella Yang</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solar-powered ESP32-C3 testbed for spacecraft-style power-management experiments.">
+  <title>ChipSat v1: power management testbed — Noella Yang</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="project-detail-page">
   <main class="page-shell">
     <header class="site-header">
-      <a class="site-name" href="index.html">Noella Yang</a>
-
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a href="projects.html">projects</a>
-        <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
-        <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
-      </nav>
-    </header>
-
+  <a class="site-name" href="index.html">Noella Yang</a>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a href="projects.html">projects</a>
+    <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
+  </nav>
+</header>
     <section class="detail-header">
-      <h1>Adaptive Power Management Testbed &amp; PCB</h1>
-      <p class="detail-status">PERSONAL PROJECT · MAY 2026 – AUG 2026</p>
-      <p class="detail-links">
-        <a href="https://github.com/noellayang/chipsat-v1" target="_blank" rel="noopener noreferrer">github repo</a>
-      </p>
-    </section>
-
-    <div class="detail-image-wrap pcb-hero-wrap">
-      <img
-        src="images/pcb-board.jpg"
-        alt="Assembled ChipSat v1 board, 45mm by 45mm, next to a ruler"
-        class="detail-hero-image"
-      />
-    </div>
-
-    <section class="detail-grid">
-      <div>
-        <h2>About</h2>
-        <p>
-          ESP32-C3 power-management testbed built from my ChipSat power-budget work for Duke Solar Sail.
-        </p>
-      </div>
-
-      <div>
-        <h2>Tools</h2>
-        <p>KiCad, ESP32-C3, soldering &amp; rework, oscilloscope, INA219 current sensing, Fusion 360</p>
-      </div>
-    </section>
-
-    <section class="detail-body">
-      <h2>Why I built it</h2>
-      <p>
-        While working on the ChipSat sensor subsystem, I was modeling eclipse survival, duty cycles, and battery recharge.
-        I wanted a hardware check on those assumptions, so I built a board where I could keep the circuit fixed, change
-        firmware states, and measure current directly.
-      </p>
-
-      <h2>What's on the board</h2>
-      <p>
-        The 45mm by 45mm, two-layer board uses an ESP32-C3-MINI-1 with native USB, BQ25185 solar/Li-ion charging,
-        dual INA219 current monitors, a VEML7700 light sensor, and an ICM-42688-P IMU. A switchable +3V3_SENS rail
-        lets firmware shut down the sensor domain, and a 36 ohm jumper-selected load provides an approximately 300mW
-        transient for ADCS-scale testing.
-      </p>
-      <p>
-        I used the ESP32-C3 BLE radio as a telemetry proxy, with the same 780ms window and cadence used in the mission
-        model. The goal was not to copy LoRa RF behavior, only to schedule around a real wireless event.
-      </p>
-
-      <h2>Firmware states</h2>
-      <p>
-        I tested three states: eclipse sleep, housekeeping with the sensor rail off, and full sensing. Keeping the
-        hardware unchanged made it easy to isolate the effect of firmware scheduling.
-      </p>
-      <div class="detail-figure">
-        <img src="images/pcb-power-states.png" alt="Bar chart comparing measured system current across eclipse, housekeeping, and full sensing states, plus a switched load test" />
-        <figcaption>
-          System current across the three power states, plus a separate switched load test on the 36 ohm ADCS load.
-        </figcaption>
-      </div>
-      <p>
-        Deep sleep reduced average current from 48.59mA to 2.25mA, a 95.4% drop. Full sensing measured 50.14mA.
-        Enabling the 300mW switched load raised current from 26.02mA to 118.48mA, close to the resistive-load estimate.
-      </p>
-
-      <h2>BLE telemetry</h2>
-      <p>
-        To capture the cost of a radio event, I held the board in full sensing for 60 seconds and advertised for 780ms
-        at 30-second intervals.
-      </p>
-      <div class="detail-figure">
-        <img src="images/pcb-ble-telemetry.png" alt="Line chart of system current over 60 seconds, showing two brief spikes during BLE telemetry windows" />
-        <figcaption>
-          Three 60 second trials in full sensing mode. Baseline stayed at 53.67mA, with brief spikes up to 121.5mA during
-          the two BLE windows.
-        </figcaption>
-      </div>
-      <p>
-        Across three trials, baseline current stayed at 53.67mA and brief BLE windows peaked at 121.5mA. At this cadence,
-        radio activity occupies about 2.6% of the cycle.
-      </p>
-
-      <h2>Solar input</h2>
-      <p>
-        I paired the solar-side INA219 with the VEML7700 to compare harvested electrical power with measured illuminance.
-      </p>
-      <div class="detail-figure">
-        <img src="images/pcb-solar-harvesting.png" alt="Scatter plot of harvested solar power in milliwatts versus measured illuminance in lux, with an upward trend" />
-        <figcaption>
-          Harvested solar power scaled from about 3.0mW at 1669 lux up to 16.8mW at 2669 lux.
-        </figcaption>
-      </div>
-      <p>
-        Harvested power increased with illumination. The lowest-light point sits near the INA219 and 0.1 ohm shunt
-        measurement floor, so I kept it in the plot but treated it as low-confidence data.
-      </p>
-
-      <h2>Bring-up notes</h2>
-      <p>
-        I brought the board up subsystem by subsystem: power rails, native USB, current monitors, light sensing, IMU,
-        switched sensor rail, then the solar path. A few issues were worth documenting:
-      </p>
-      <ul>
-        <li>
-          The ESP32-C3 uses one I2C controller across two physical buses. Cutting the sensor rail during a transaction
-          could leave the bus stuck, so firmware now completes the transaction and releases SDA/SCL before power-down.
-        </li>
-        <li>
-          At low light, solar current approached the INA219 measurement floor and occasionally drifted around zero.
-          I left those points in the dataset and marked the limitation.
-        </li>
-        <li>
-          Initializing BLE raised active current even with advertising disabled, so the firmware distinguishes
-          "advertising off" from "BLE fully deinitialized."
-        </li>
-      </ul>
-
-      <h2>Result</h2>
-      <p>
-        The final testbed can compare low-duty-cycle operation, full sensing, telemetry bursts, and short high-current
-        events on the same hardware. The schematic, manufacturing files, BOM, firmware, and test notes are in the
-        <a href="https://github.com/noellayang/chipsat-v1" target="_blank" rel="noopener noreferrer">GitHub repo</a>.
-      </p>
-    </section>
-
-    <footer class="site-footer">
-      <a href="projects.html">← all projects</a>
-      <span id="year"></span>
-    </footer>
+ <a class="back" href="projects.html">← all projects</a>
+ <h1>ChipSat v1: power management testbed</h1>
+ <p class="detail-status">Personal project · May–August 2026 · Duke Solar Sail power-budget work</p>
+ <div class="detail-links"><a href="https://github.com/noellayang/chipsat-v1" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a></div>
+ </section>
+<section class="slide"><h2>Why I built it</h2><div class="slide-grid "><div><figure class="pcb-photo"><a href="images/pcb-board.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Assembled 45 mm by 45 mm ChipSat v1 PCB"><img src="images/pcb-board.jpg" alt="Assembled 45 mm by 45 mm ChipSat v1 PCB" loading="lazy"></a><figcaption>The assembled two-layer board.</figcaption></figure></div><div><p>While working on the ChipSat sensor subsystem for Duke Solar Sail, I was modeling how the spacecraft could survive eclipse, recharge its battery, and schedule its different operating modes. I wanted a way to check some of those assumptions on a physical board, so I made a testbed where I could change the firmware schedule and measure the resulting current draw.</p><h3>What’s on the board</h3><p>The 45 mm × 45 mm board uses an ESP32-C3-MINI-1 with native USB, a BQ25185 solar/Li-ion charger, two INA219 current monitors, a VEML7700 light sensor, and an ICM-42688-P IMU. The switchable +3V3_SENS rail lets me shut off the sensor domain. A 36 Ω jumper-selected load represents a nominal 300 mW actuation event.</p><p>I designed the schematic and PCB in KiCad, prepared the manufacturing files, brought up the hardware and wrote the test firmware.</p><p><span class="tools">KiCad, ESP32-C3, C++, I²C/SPI, soldering, rework, oscilloscope</span></p></div></div></section><section class="slide"><h2>Testing the operating states</h2><div class="slide-grid "><div><figure><a href="images/pcb-power-states.png" target="_blank" rel="noopener" aria-label="Open full-size image: Measured average current in eclipse, housekeeping and full sensing modes and a switched load test"><img src="images/pcb-power-states.png" alt="Measured average current in eclipse, housekeeping and full sensing modes and a switched load test" loading="lazy"></a><figcaption>30 s operating cycles, each with a 780 ms telemetry window. The switched-load test is shown separately.</figcaption></figure></div><div><p>I tested three states: eclipse sleep, housekeeping with the sensor rail off, and full sensing. Keeping the board fixed made it easier to compare the firmware schedules.</p><p>Deep sleep averaged 2.25 mA instead of 48.59 mA in housekeeping, a <strong>95.4% reduction in average current</strong>. Full sensing averaged 50.14 mA.</p><p>The switched-load test raised current from 26.02 mA to 118.48 ± 0.87 mA, close to the expected resistive load.</p></div></div></section><section class="slide"><h2>Telemetry and solar harvesting</h2><div class="slide-grid equal"><div><figure><a href="images/pcb-ble-telemetry.png" target="_blank" rel="noopener" aria-label="Open full-size image: Three current traces with radio activity peaks during BLE advertising"><img src="images/pcb-ble-telemetry.png" alt="Three current traces with radio activity peaks during BLE advertising" loading="lazy"></a><figcaption>Three 60 s trials in full sensing. The measured baseline was 53.67 mA, with peaks up to 121.5 mA.</figcaption></figure><p>I used BLE as a stand-in for a scheduled LoRa downlink, not to reproduce LoRa RF behavior. At 780 ms every 30 s, advertising occupies about 2.6% of the cycle. The radio event was brief, but initializing BLE itself noticeably raised active current.</p></div><div><figure><a href="images/pcb-solar-harvesting.png" target="_blank" rel="noopener" aria-label="Open full-size image: Harvested solar power against measured illuminance"><img src="images/pcb-solar-harvesting.png" alt="Harvested solar power against measured illuminance" loading="lazy"></a><figcaption>Harvested power reached 16.77 ± 0.91 mW at 2669 lux.</figcaption></figure><p>The solar-side INA219 and light sensor let me compare harvested electrical power against illuminance. At the lowest light level, I was close to the practical measurement limit of the INA219 and 0.1 Ω shunt, so I kept the reading and noted the uncertainty.</p></div></div></section><section class="slide"><h2>A few things I learned during bring-up</h2><div class="slide-grid equal"><div><p>I brought up the board one subsystem at a time: power rails, USB, current monitors, sensing, the switched sensor rail, and finally solar input.</p><h3>Getting the I²C bus unstuck</h3><p>The ESP32-C3 has one I²C controller and I use it across two physical buses. Cutting power to the sensor rail during a transaction could leave a line stuck. I changed the shutdown order so the firmware completes the transaction and releases the bus before powering down.</p><h3>BLE states are not all the same</h3><p>Advertising disabled and BLE fully deinitialized ended up as separate firmware states because of the stack’s current overhead.</p></div><div><h3>Where this leaves the project</h3><p>The testbed now lets me compare duty-cycled sensing, telemetry and short high-current events on the same hardware. These are measurements of a testbed, rather than qualification results for flight hardware.</p><p>The schematic, manufacturing files, BOM, firmware and test notes are on <a href="https://github.com/noellayang/chipsat-v1" target="_blank" rel="noopener noreferrer">GitHub</a>.</p></div></div></section>
+    <footer class="site-footer"><a href="projects.html">← all projects</a><span id="year"></span></footer>
   </main>
-
   <script src="script.js"></script>
 </body>
 </html>

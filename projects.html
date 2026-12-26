@@ -1,94 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Engineering projects by Noella Yang." />
-  <title>Projects by Noella Yang</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected hardware, firmware and software projects.">
+  <title>Projects — Noella Yang</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="projects-page">
   <main class="page-shell">
     <header class="site-header">
-      <a class="site-name" href="index.html">Noella Yang</a>
-
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a href="projects.html" aria-current="page">projects</a>
-        <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
-        <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
-      </nav>
-    </header>
-
-    <section class="projects-intro">
-      <h1>projects</h1>
-    </section>
-
-    <section class="project-list">
-      <a class="project-card" href="project-pcb.html">
-        <div class="project-image-wrap">
-          <img
-            src="images/pcb-board.jpg"
-            alt="Custom ESP32-C3 power management PCB"
-            class="project-image"
-          />
-        </div>
-
-        <div class="project-card-copy">
-          <h2>adaptive power management testbed &amp; pcb</h2>
-          <p class="project-about">
-            ESP32-C3 power-management board with solar input, Li-ion charging, current sensing, and a switchable
-            sensor rail. Designed, fabricated, and brought up as a spacecraft power testbed.
-          </p>
-          <p class="project-meta">pcb design · embedded systems · power · kicad</p>
-        </div>
-      </a>
-
-      <a class="project-card" href="project-pbcm.html">
-        <div class="project-image-wrap">
-          <img
-            src="images/pbcm-map.jpg"
-            alt="Lighting Up Canada map, showing pins for plant-based initiatives across Canada and the northeastern US"
-            class="project-image"
-          />
-        </div>
-
-        <div class="project-card-copy">
-          <h2>lighting up canada data pipeline</h2>
-          <p class="project-about">
-            Built the review backend, reviewer web app, and research workflow behind PBCM's public map of
-            sustainability initiatives across Canada.
-          </p>
-          <p class="project-meta">apps script · javascript · leaflet · systems design</p>
-        </div>
-      </a>
-
-      <a class="project-card" href="project-sampler.html">
-        <div class="project-image-wrap">
-          <img
-            src="images/sampler-group.jpg"
-            alt="Team holding the Autonomous Animal Saliva Sampler at the Pratt Fair"
-            class="project-image"
-          />
-        </div>
-
-        <div class="project-card-copy">
-          <h2>autonomous animal saliva sampler</h2>
-          <p class="project-about">
-            Event-driven embedded sampler that detects animal contact, collects saliva, and indexes a fresh sample
-            area for unattended field use.
-          </p>
-          <p class="project-meta">embedded systems · mechanical design · firmware · egr 101</p>
-        </div>
-      </a>
-    </section>
-
-    <footer class="site-footer">
-      <a href="index.html">← back home</a>
-      <span id="year"></span>
-    </footer>
+  <a class="site-name" href="index.html">Noella Yang</a>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a href="projects.html" aria-current="page">projects</a>
+    <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
+  </nav>
+</header>
+    <section class="projects-intro"><h1>projects</h1><a class="button" href="Noella_Yang_Engineering_Portfolio.pdf" target="_blank" rel="noopener">PDF portfolio ↗</a></section><section class="project-list" aria-label="Projects"><a class="project-card" href="project-pcb.html"><div class="project-image-wrap square"><img src="images/pcb-board.jpg" alt="Assembled 45 mm ChipSat board"></div><div class="project-card-copy"><h2>ChipSat v1: power management testbed</h2><p>I built a small ESP32-C3 board to check the power budget I had been working on for Duke Solar Sail. I tested firmware operating states, solar harvesting and telemetry on the same board.</p><p class="project-meta">PCB design · power management · embedded firmware</p><span class="read-link">view project →</span></div></a><a class="project-card" href="project-can.html"><div class="project-image-wrap can"><img src="images/can-render.png" alt="CAN Tester V2 3D model"><img src="images/can-layout.png" alt="CAN Tester V2 PCB layout"></div><div class="project-card-copy"><h2>CAN Tester V2</h2><p>A dedicated diagnostic board for Duke Electric Vehicles, built around a Teensy 4.1, a CAN transceiver, a rotary encoder and an LCD interface.</p><p class="project-meta">Duke Electric Vehicles · PCB design</p><span class="read-link">view project →</span></div></a><a class="project-card" href="project-ltspice.html"><div class="project-image-wrap"><img src="images/ltspice-noise-circuit.png" alt="LTspice motor controller schematic with transient current load"></div><div class="project-card-copy"><h2>Motor-controller switching simulation</h2><p>I modeled one conduction path of our 48 V motor controller in LTspice before extending it to investigate supply-current ringing and bus-voltage disturbances.</p><p class="project-meta">Duke Electric Vehicles · LTspice · power electronics</p><span class="read-link">view project →</span></div></a><a class="project-card" href="project-sampler.html"><div class="project-image-wrap"><img src="images/sampler-group.jpg" alt="Team presenting the sampler at Pratt Fair"></div><div class="project-card-copy"><h2>Autonomous animal saliva sampler</h2><p>Our first-year design team made a device that detects contact, collects a saliva sample and advances the film for its next visitor. My work focused on electronics and control.</p><p class="project-meta">EGR 101 · embedded systems · prototyping</p><span class="read-link">view project →</span></div></a><a class="project-card" href="project-pbcm.html"><div class="project-image-wrap"><img src="images/pbcm-map.jpg" alt="Public Lighting Up Canada map"></div><div class="project-card-copy"><h2>Lighting Up Canada review backend</h2><p>I built the map and review workflow that lets PBCM staff verify evidence and publish approved records without manually editing the website.</p><p class="project-meta">Google Apps Script · JavaScript · Leaflet</p><span class="read-link">view project →</span></div></a></section>
+    <footer class="site-footer"><a href="index.html">← back home</a><span id="year"></span></footer>
   </main>
-
   <script src="script.js"></script>
 </body>
 </html>

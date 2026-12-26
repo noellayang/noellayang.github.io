@@ -1,120 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Autonomous Animal Saliva Sampler, a first year design project by Noella Yang and team at Duke, built to collect wildlife saliva samples without a human present." />
-  <title>Autonomous Animal Saliva Sampler — Noella Yang</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Team electromechanical prototype for autonomous wildlife saliva collection.">
+  <title>Autonomous animal saliva sampler — Noella Yang</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="project-detail-page">
   <main class="page-shell">
     <header class="site-header">
-      <a class="site-name" href="index.html">Noella Yang</a>
-
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a href="projects.html">projects</a>
-        <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
-        <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
-      </nav>
-    </header>
-
+  <a class="site-name" href="index.html">Noella Yang</a>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a href="projects.html">projects</a>
+    <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
+  </nav>
+</header>
     <section class="detail-header">
-      <h1>Autonomous Animal Saliva Sampler</h1>
-      <p class="detail-status">EGR 101, FIRST YEAR DESIGN · DUKE UNIVERSITY</p>
-      <p class="detail-links">
-        <a href="https://www.youtube.com/watch?v=_lK2u_ZgnLk" target="_blank" rel="noopener noreferrer">watch the demo video</a>
-      </p>
-    </section>
-
-    <div class="detail-image-wrap">
-      <img
-        src="images/sampler-group.jpg"
-        alt="Noella and her three teammates at the Pratt Fair, holding the finished device in front of their poster"
-        class="detail-hero-image"
-      />
-    </div>
-
-    <section class="detail-grid">
-      <div>
-        <h2>About</h2>
-        <p>
-          First-year design project for autonomous wildlife saliva collection, built with a four-person team.
-        </p>
-      </div>
-
-      <div>
-        <h2>Team</h2>
-        <p>Vlatko Stojkoski, Noella Yang, Salloni Gill, Hunt Cone</p>
-      </div>
-    </section>
-
-    <section class="detail-body">
-      <h2>Problem</h2>
-      <p>
-        Our client wanted a way to collect wildlife saliva samples in remote areas without a person present at each interaction.
-        We designed an automated device that could detect contact, expose a fresh sample surface, store the sample, and reset itself.
-      </p>
-
-      <h2>Design</h2>
-      <p>
-        A force-sensitive resistor detects contact at the opening and wakes the microcontroller. A linear actuator retracts
-        the lid to expose filter paper mounted on film, then a stepper motor advances the film to a fresh section before the
-        lid closes again. The mechanism stores at least ten samples before servicing.
-      </p>
-      <div class="detail-figure">
-        <img src="images/sampler-interior.jpg" alt="Interior mechanism of the sampler, showing the green lid, film reel, and sprocket assembly" />
-        <figcaption>
-          The internal film and sprocket mechanism, mid assembly. The film reel indexes forward one section per sample.
-        </figcaption>
-      </div>
-      <p>
-        I focused mainly on the sensing and control electronics: reading and debouncing the FSR trigger, then sequencing
-        the linear actuator and stepper motor through each collection cycle.
-      </p>
-      <div class="detail-figure">
-        <img src="images/sampler-protoboard.jpg" alt="Soldered protoboard with the FSR wake circuit and motor driver electronics" />
-        <figcaption>
-          The protoboard behind the whole system, wake circuit and motor drivers included.
-        </figcaption>
-      </div>
-
-      <h2>Testing</h2>
-      <p>
-        We tested ten full collection cycles, repeated shake and water-exposure tests, and a 650 lb strength load.
-        The device remained functional through each test. In a 20-person usability survey, 15 participants found the
-        assembly instructions easy to follow.
-      </p>
-
-      <h2>Demo and presentation</h2>
-      <p>
-        We presented the final device at the Pratt Fair with a poster covering the design, mechanism, and test results.
-        The demo video below shows one complete collection cycle.
-      </p>
-      <div class="detail-video-wrap">
-        <iframe src="https://www.youtube.com/embed/_lK2u_ZgnLk" title="EGR101 Pratt Fair: Animal Saliva Paper, The Wild Pratts" allowfullscreen></iframe>
-      </div>
-      <div class="detail-figure">
-        <img src="images/sampler-poster.jpg" alt="Pratt Fair poster for the Autonomous Animal Saliva Sampler, showing background, design criteria, mechanism figures, and test results" />
-        <figcaption>
-          Our Pratt Fair poster, background, design criteria, mechanism breakdown, and full test results.
-        </figcaption>
-      </div>
-
-      <h2>Next iteration</h2>
-      <p>
-        The next revision would move the electronics onto a compact PCB, reduce the number of printed parts, and add
-        a simple attractant holder near the sampling opening.
-      </p>
-    </section>
-
-    <footer class="site-footer">
-      <a href="projects.html">← all projects</a>
-      <span id="year"></span>
-    </footer>
+ <a class="back" href="projects.html">← all projects</a>
+ <h1>Autonomous animal saliva sampler</h1>
+ <p class="detail-status">EGR 101, first-year design · Duke University</p>
+ <div class="detail-links"><a href="https://www.youtube.com/watch?v=_lK2u_ZgnLk" target="_blank" rel="noopener noreferrer">Watch our demo ↗</a></div>
+ </section>
+<section class="slide"><h2>The problem</h2><div class="slide-grid "><div><figure><a href="images/sampler-group.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Noella and teammates presenting the sampler at Pratt Fair"><img src="images/sampler-group.jpg" alt="Noella and teammates presenting the sampler at Pratt Fair" loading="lazy"></a><figcaption>Our team at the Pratt Fair.</figcaption></figure></div><div><p>Our client, Eigen Systems, wanted a way to collect wildlife saliva samples at remote sites without a person present at every interaction. We worked on a prototype that could sense contact, expose a fresh sample surface, index the film, and go back to sleep.</p><p>I worked with Vlatko Stojkoski, Salloni Gill and Hunt Cone on the project. My focus was on the sensing and control electronics, particularly the wake circuit and coordinating the two motors.</p></div></div></section><section class="slide"><h2>How it works</h2><div class="slide-grid text-first"><div><p>A force-sensitive resistor (FSR) at the opening detects contact and wakes the microcontroller. A linear actuator opens the lid and exposes filter paper mounted on film. The stepper motor advances the film to a fresh section, the lid closes and the system returns to its low-power waiting state.</p><p>I worked on trigger conditioning, motor sequencing, wiring and repeated cycle testing. The mechanism was designed to store at least ten samples before servicing.</p></div><div><div class="figure-pair"><figure class="small-photo"><a href="images/sampler-protoboard.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Soldered control protoboard"><img src="images/sampler-protoboard.jpg" alt="Soldered control protoboard" loading="lazy"></a><figcaption>FSR wake circuit and motor drivers.</figcaption></figure><figure class="small-photo"><a href="images/sampler-interior.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Film indexing mechanism"><img src="images/sampler-interior.jpg" alt="Film indexing mechanism" loading="lazy"></a><figcaption>Internal film and sprocket assembly.</figcaption></figure></div></div></div></section><section class="slide"><h2>Testing and demo</h2><div class="slide-grid "><div><figure><a href="images/sampler-enclosure.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: The completed blue sampler enclosure with marked external dimensions"><img src="images/sampler-enclosure.jpg" alt="The completed blue sampler enclosure with marked external dimensions" loading="lazy"></a><figcaption>Final enclosure.</figcaption></figure></div><div><p>We completed 10 of 10 full collection and replacement cycles. The prototype remained functional through five shake-test cycles and five water-exposure trials. We also tested a 650 lb strength load. In a 20-person survey, 15 people rated the assembly instructions easy to follow.</p><h3>What I’d change next</h3><p>I would move the electronics onto a smaller PCB, reduce the number of printed parts and add a simple attractant holder near the opening.</p></div></div></section><section class="slide"><h2>Pratt Fair presentation</h2><div class="slide-grid equal"><div><div class="video-wrap"><iframe src="https://www.youtube.com/embed/_lK2u_ZgnLk" title="EGR101 Pratt Fair: Animal Saliva Paper, The Wild Pratts" loading="lazy" allowfullscreen></iframe></div><p class="notes">If the video does not load, <a href="https://www.youtube.com/watch?v=_lK2u_ZgnLk" target="_blank" rel="noopener noreferrer">watch it on YouTube</a>.</p></div><div><figure><a href="images/sampler-poster.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Full Pratt Fair project poster with design criteria, testing and mechanism figures"><img src="images/sampler-poster.jpg" alt="Full Pratt Fair project poster with design criteria, testing and mechanism figures" loading="lazy"></a><figcaption>Our poster covers the design, mechanism and test results.</figcaption></figure></div></div></section>
+    <footer class="site-footer"><a href="projects.html">← all projects</a><span id="year"></span></footer>
   </main>
-
   <script src="script.js"></script>
 </body>
 </html>

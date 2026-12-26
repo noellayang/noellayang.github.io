@@ -1,114 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Google Sheets and Apps Script review backend Noella Yang designed for Plant-Based Cities Movement's Lighting Up Canada map, built around AI-assisted research with mandatory human approval." />
-  <title>Lighting Up Canada Review Backend — Noella Yang</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review, verification and publishing backend for the Plant-Based Cities Movement map.">
+  <title>Lighting Up Canada review backend — Noella Yang</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body class="project-detail-page">
   <main class="page-shell">
     <header class="site-header">
-      <a class="site-name" href="index.html">Noella Yang</a>
-
-      <nav class="top-nav" aria-label="Primary navigation">
-        <a href="projects.html">projects</a>
-        <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
-        <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
-      </nav>
-    </header>
-
+  <a class="site-name" href="index.html">Noella Yang</a>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a href="projects.html">projects</a>
+    <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
+  </nav>
+</header>
     <section class="detail-header">
-      <h1>Lighting Up Canada Review Backend</h1>
-      <p class="detail-status">SOFTWARE &amp; SYSTEMS INTERN, PBCM · JUNE 2026 – AUG 2026, REMOTE</p>
-      <p class="detail-links">
-        <a href="https://brianlabatte50.github.io/pbcm-map/" target="_blank" rel="noopener noreferrer">view the map</a>
-      </p>
-    </section>
-
-    <div class="detail-image-wrap">
-      <img
-        src="images/pbcm-map.jpg"
-        alt="Lighting Up Canada interactive map with pins for educational, healthcare, municipal, and government initiatives"
-        class="detail-hero-image"
-      />
-    </div>
-
-    <section class="detail-grid">
-      <div>
-        <h2>About</h2>
-        <p>
-          Google Sheets and Apps Script review backend for PBCM's public initiative-tracking map, with AI-assisted
-          research and mandatory human approval before publication.
-        </p>
-      </div>
-
-      <div>
-        <h2>Tools</h2>
-        <p>Google Apps Script, Google Sheets, JavaScript, Leaflet, GitHub Pages, prompt design</p>
-      </div>
-    </section>
-
-    <section class="detail-body">
-      <div class="detail-figure" style="max-width: 260px;">
-        <img src="images/pbcm-logo.jpg" alt="Plant-Based Cities Movement logo" />
-      </div>
-
-      <h2>Project</h2>
-      <p>
-        PBCM wanted a national map of documented plant-based initiatives across Canadian institutions. I built the
-        research, review, and publishing workflow behind it so the database could grow without removing human verification.
-      </p>
-
-      <h2>Public map</h2>
-      <p>
-        I first built the public map in Leaflet and hosted it on GitHub Pages. The early version included search,
-        category filtering, and 17 institutions; the dataset reached 62 by the second week as the review workflow took shape.
-      </p>
-
-      <h2>Review workflow</h2>
-      <p>
-        The Google Sheet is the source of truth, with an Apps Script web app for review. Each record is kept in one of three states:
-      </p>
-      <ul>
-        <li>Review Queue: new or flagged records, everything starts here</li>
-        <li>Published Records: approved, exported to the live map</li>
-        <li>Rejected Archive: rejected, kept for history instead of deleted</li>
-      </ul>
-      <p>
-        Reviewers can Proceed, Hold, or Reject a record. Only Proceed sets the approval fields required for export.
-        The research prompts cannot set those fields, so AI can suggest records and sources but cannot publish them.
-      </p>
-
-      <h2>Research workflow</h2>
-      <p>
-        I wrote separate prompts for discovery and later verification. Discovery checks new candidates against existing
-        names and aliases, requires a source for each claim, separates announcement dates from implementation dates, and
-        routes uncertain cases for review instead of guessing. The audit workflow checks published records for stale claims,
-        changed sources, and broken links while preserving source history.
-      </p>
-
-      <h2>Publishing</h2>
-      <p>
-        Approved records are exported directly to <code>institutions.json</code> for the public map, so staff do not have
-        to edit JSON by hand or redeploy the Apps Script after each review decision.
-      </p>
-
-      <h2>Handoff</h2>
-      <p>
-        By the end of the internship, the review backend was live and the database had grown beyond the initial 62 records.
-        I documented the full workflow, trained PBCM staff to operate it independently, and presented the system at a board meeting.
-      </p>
-    </section>
-
-    <footer class="site-footer">
-      <a href="projects.html">← all projects</a>
-      <span id="year"></span>
-    </footer>
+ <a class="back" href="projects.html">← all projects</a>
+ <h1>Lighting Up Canada review backend</h1>
+ <p class="detail-status">Software &amp; systems intern, PBCM · June–August 2026 · Remote</p>
+ <div class="detail-links"><a href="https://brianlabatte50.github.io/pbcm-map/" target="_blank" rel="noopener noreferrer">View the map ↗</a></div>
+ </section>
+<section class="slide"><h2>Building the map and review process</h2><div class="slide-grid "><div><figure><a href="images/pbcm-map.jpg" target="_blank" rel="noopener" aria-label="Open full-size image: Lighting Up Canada interactive map showing documented initiatives"><img src="images/pbcm-map.jpg" alt="Lighting Up Canada interactive map showing documented initiatives" loading="lazy"></a><figcaption>Public Lighting Up Canada map.</figcaption></figure></div><div><p>During my internship with the Plant-Based Cities Movement, I worked on a national map of documented plant-based initiatives. The initial Leaflet map had search, category filters and 17 institutions; we reached 62 records by the second week.</p><p>As the dataset grew, I wanted staff to be able to review the evidence themselves and publish updates without having to edit JSON or the website directly.</p><p><span class="tools">Google Apps Script, Google Sheets, JavaScript, Leaflet, GitHub Pages</span></p></div></div></section><section class="slide"><h2>What I built behind the map</h2><div class="slide-grid equal"><div><h3>Review web app</h3><p>I used a Google Sheet as the database and built an Apps Script reviewer interface for search, filtering, reviewing source links and images, and checking for duplicates. Records move between the review queue, published records and rejected archive.</p><p>Reviewers can Proceed, Hold or Reject. Only Proceed sets the fields required for export.</p></div><div><h3>Research and verification</h3><p>I separated discovery from verification: AI-assisted research can propose candidates and sources, but it cannot approve records. The workflow checks names and aliases, distinguishes announcement dates from implementation dates, and sends uncertain cases to a reviewer.</p><p>I also added an audit workflow for stale claims, changed sources and broken links.</p></div></div></section><section class="slide"><h2>Publishing and handoff</h2><p>Only approved rows enter the generated <code>institutions.json</code> file, which the public Leaflet map reads. By the end of the internship, the review backend was live and the database had grown beyond the initial 62 records. I documented the process, trained staff to use it independently, and presented the system at a board meeting.</p></section>
+    <footer class="site-footer"><a href="projects.html">← all projects</a><span id="year"></span></footer>
   </main>
-
   <script src="script.js"></script>
 </body>
 </html>

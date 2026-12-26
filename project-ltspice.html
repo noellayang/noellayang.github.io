@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LTspice switching and transient disturbance simulation for a 48 V electric vehicle motor controller.">
+  <title>Motor-controller switching simulation — Noella Yang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="project-detail-page">
+  <main class="page-shell">
+    <header class="site-header">
+  <a class="site-name" href="index.html">Noella Yang</a>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <a href="projects.html">projects</a>
+    <a href="https://www.linkedin.com/in/noella-yang-414504288/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href="https://github.com/noellayang" target="_blank" rel="noopener noreferrer">github</a>
+  </nav>
+</header>
+    <section class="detail-header">
+ <a class="back" href="projects.html">← all projects</a>
+ <h1>Motor-controller switching simulation</h1>
+ <p class="detail-status">Duke Electric Vehicles · 48 V inverter · LTspice</p>
+ 
+ </section>
+<section class="slide"><h2>Starting with one conduction path</h2><div class="slide-grid "><div><figure><a href="images/ltspice-baseline-circuit.png" target="_blank" rel="noopener" aria-label="Open full-size image: LTspice 48 V motor controller model with TI CSD19535KCS MOSFETs"><img src="images/ltspice-baseline-circuit.png" alt="LTspice 48 V motor controller model with TI CSD19535KCS MOSFETs" loading="lazy"></a><figcaption>Simplified inverter conduction path, using TI CSD19535KCS MOSFET models.</figcaption></figure></div><div><p>On Duke Electric Vehicles’ motor-control team, I’ve been working on modeling switching noise in our 48 V brushless DC motor controller. Rather than starting with the entire three-phase inverter, I rebuilt one conduction path in LTspice to check that the fundamental switching behavior made sense.</p><h3>Model assumptions</h3><p>48 V bus, 1.2 mH and 0.124 Ω motor load, 8 kHz PWM (62.3 µs on-time) and a 12 V gate drive. The simplified test neglects motor back EMF.</p><p>When the high-side MOSFET switches off, the inductive load still needs a current path. In this model the low-side body diode provides a freewheeling path.</p></div></div></section><section class="slide"><h2>Checking the simulation against a calculation</h2><div class="slide-grid text-first"><div><p>Before looking at ringing, I checked the first PWM pulse against the expected inductive current rise. Neglecting resistance and back EMF gives a useful first estimate:</p><p class="equation">ΔI ≈ VΔt/L = (48 V × 62.3 µs)/(1.2 mH) ≈ 2.49 A</p><p>The simulated motor current reached about 2.5 A on the first pulse and approached 4.9 A on the second. That gave me a starting point for isolating the effect of parasitic components.</p></div><div><figure class="waveform"><a href="images/ltspice-baseline-original.webp" target="_blank" rel="noopener" aria-label="Open full-size image: LTspice traces showing bus voltage, switch node voltage, gate voltage and two rising current pulses"><img src="images/ltspice-baseline-waveform.png" alt="LTspice traces showing bus voltage, switch node voltage, gate voltage and two rising current pulses" loading="lazy"></a><figcaption>The cyan trace is load current (−I(L2)). The plot shows two PWM pulses.</figcaption></figure></div></div></section><section class="slide"><h2>Why the supply current rings</h2><div class="slide-grid "><div><figure><a href="images/ltspice-noise-original.webp" target="_blank" rel="noopener" aria-label="Open full-size image: LTspice circuit with 25 nH parasitic inductance, 1 µF bus capacitor and short 0.5 A load pulse"><img src="images/ltspice-noise-circuit.png" alt="LTspice circuit with 25 nH parasitic inductance, 1 µF bus capacitor and short 0.5 A load pulse" loading="lazy"></a><figcaption>Model with a supply-path LC network and an injected current-demand event.</figcaption></figure></div><div><p>The bus wiring, connectors and PCB traces have some parasitic inductance. In the model, I represented this with 25 nH in the supply path and a 1 µF bus capacitor. Fast MOSFET edges can excite that LC network even though the PWM frequency itself is only 8 kHz.</p><p class="equation">f ≈ 1/(2π√LC) ≈ 1.01 MHz</p><p>A rapid change in current causes a voltage disturbance (V = L di/dt). The inductance and capacitance exchange stored energy, which produces ringing that decays with circuit losses.</p></div></div></section><section class="slide"><h2>Transient load test</h2><div class="slide-grid "><div><figure class="waveform"><a href="images/ltspice-noise-original.webp" target="_blank" rel="noopener" aria-label="Open full-size image: LTspice ringing in the supply current following switching transitions"><img src="images/ltspice-noise-waveform.png" alt="LTspice ringing in the supply current following switching transitions" loading="lazy"></a><figcaption>Magenta: supply current (−I(L1)); green: bus voltage. These are simulated waveforms.</figcaption></figure></div><div><p>I injected a short 0.5 A load pulse around 145 µs and compared it with a 0 A control run. The load case produced an approximately 50 mV bus dip, while the control was essentially unchanged.</p><h3>Next steps</h3><p>I’m interested in whether the switching disturbances can couple into the Hall input, current-sensing circuitry or other sensitive signals. I’d like to compare filtering and other ways of reducing the noise in the model, then verify the behavior on the bench.</p><p><span class="notes">Work in progress. The values shown here are simulation results, not measurements from the physical motor controller.</span></p></div></div></section>
+    <footer class="site-footer"><a href="projects.html">← all projects</a><span id="year"></span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
